@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bwwjgainsp15d"]
+
+[ext_resource type="Script" uid="uid://dstxksm4dhvuy" path="res://scripts/bird.gd" id="1_81snh"]
+[ext_resource type="PackedScene" uid="uid://dyoh4d3f3hk2f" path="res://scenes/Red.tscn" id="2_xwlh1"]
+
+[node name="Bird" type="RigidBody2D" unique_id=2081368945]
+script = ExtResource("1_81snh")
+
+[node name="Red" parent="." unique_id=165547382 instance=ExtResource("2_xwlh1")]

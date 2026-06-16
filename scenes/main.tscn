@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://4cry5er78nsb"]
+
+[ext_resource type="Texture2D" uid="uid://bk8uwmv513gis" path="res://assets/others/INGAME_GROUNDS_1.png" id="1_o5qli"]
+[ext_resource type="Texture2D" uid="uid://c61hj53dd4oit" path="res://assets/bg/INGAME_SKIES_1.png" id="2_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://dyoh4d3f3hk2f" path="res://scenes/Red.tscn" id="4_tefeu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0wfyh"]
+size = Vector2(340, 194)
+
+[node name="Level1" type="Node2D" unique_id=46255990]
+
+[node name="ground" type="Parallax2D" parent="." unique_id=1918939231]
+repeat_size = Vector2(340, 0)
+repeat_times = 5
+
+[node name="IngameGrounds1" type="Sprite2D" parent="ground" unique_id=284218456]
+position = Vector2(171, 623)
+texture = ExtResource("1_o5qli")
+region_enabled = true
+region_rect = Rect2(357.00095, 307.73538, 340.26486, 194.52179)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="ground" unique_id=2053034829]
+position = Vector2(109, 131)
+constant_linear_velocity = Vector2(5, 5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ground/StaticBody2D" unique_id=1922401598]
+position = Vector2(62, 493)
+shape = SubResource("RectangleShape2D_0wfyh")
+
+[node name="sky" type="Parallax2D" parent="." unique_id=1147405153]
+repeat_size = Vector2(772, 0)
+repeat_times = 2
+
+[node name="IngameSkies1" type="Sprite2D" parent="sky" unique_id=2117705818]
+position = Vector2(396.65863, 262.75)
+scale = Vector2(1.6269348, 1.6269349)
+texture = ExtResource("2_jyhfs")
+region_enabled = true
+region_rect = Rect2(0.1818695, -1.3636284, 487.6524, 323.26703)
+
+[node name="Red" parent="." unique_id=165547382 instance=ExtResource("4_tefeu")]
+position = Vector2(223, 411)

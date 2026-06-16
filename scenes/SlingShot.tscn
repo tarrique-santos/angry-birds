@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dqwoijixwto22"]
+
+[ext_resource type="Texture2D" uid="uid://c8xvdfmda8qru" path="res://assets/GOLDEN_EGGS_SHEET_1.png" id="1_sif53"]
+
+[node name="SlingShot" type="Node2D" unique_id=721404979]
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=185217388]
+
+[node name="Line2D" type="Line2D" parent="." unique_id=789517310]
+
+[node name="slingShot" type="Sprite2D" parent="." unique_id=1794942183]
+scale = Vector2(0.6318681, 0.6318682)
+texture = ExtResource("1_sif53")
+region_enabled = true
+region_rect = Rect2(1100.7263, 0.4184246, 91.444824, 204.33954)
