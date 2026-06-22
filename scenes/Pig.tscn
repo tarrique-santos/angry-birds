@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://bppptfwav6bmb"]
+
+[ext_resource type="Script" uid="uid://bawg863aswcj8" path="res://scripts/pig.gd" id="1_kk4fg"]
+[ext_resource type="Texture2D" uid="uid://b3poqvn1rx5s1" path="res://assets/enemies/enemies.png" id="2_odf7e"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_choun"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ytpk"]
+atlas = ExtResource("2_odf7e")
+region = Rect2(98, 0, 49, 59)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3xxtn"]
+atlas = ExtResource("2_odf7e")
+region = Rect2(147, 0, 49, 59)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u3rwa"]
+atlas = ExtResource("2_odf7e")
+region = Rect2(196, 0, 49, 59)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e3j08"]
+atlas = ExtResource("2_odf7e")
+region = Rect2(294, 0, 49, 59)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bh5ad"]
+atlas = ExtResource("2_odf7e")
+region = Rect2(245, 0, 49, 59)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0ytpk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3xxtn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u3rwa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e3j08")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bh5ad")
+}],
+"loop": 0,
+"name": &"idle",
+"speed": 3.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_choun"]
+radius = 20.0
+height = 40.0
+
+[node name="Pig" type="RigidBody2D" unique_id=1173300570]
+physics_material_override = SubResource("PhysicsMaterial_choun")
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_kk4fg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1745936562]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1902720844]
+position = Vector2(-1, 3)
+shape = SubResource("CapsuleShape2D_choun")

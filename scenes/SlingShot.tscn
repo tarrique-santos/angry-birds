@@ -1,15 +1,29 @@
 [gd_scene format=3 uid="uid://dqwoijixwto22"]
 
+[ext_resource type="Script" uid="uid://duice0546mclr" path="res://scripts/slingshot.gd" id="1_cj6x4"]
 [ext_resource type="Texture2D" uid="uid://c8xvdfmda8qru" path="res://assets/GOLDEN_EGGS_SHEET_1.png" id="1_sif53"]
 
-[node name="SlingShot" type="Node2D" unique_id=721404979]
+[node name="Sling" type="Node2D" unique_id=721404979]
+position = Vector2(-1, 17)
+script = ExtResource("1_cj6x4")
 
-[node name="Marker2D" type="Marker2D" parent="." unique_id=185217388]
+[node name="RightLine" type="Line2D" parent="." unique_id=1496283057]
+default_color = Color(0.23983067, 0.12830597, 3.6098065e-08, 1)
 
-[node name="Line2D" type="Line2D" parent="." unique_id=789517310]
+[node name="LeftLine" type="Line2D" parent="." unique_id=910965243]
+default_color = Color(0.23983067, 0.12830597, 3.6098065e-08, 1)
+
+[node name="RightHook" type="Marker2D" parent="." unique_id=473025396]
+
+[node name="LeftHook" type="Marker2D" parent="." unique_id=185217388]
+gizmo_extents = 59.5
 
 [node name="slingShot" type="Sprite2D" parent="." unique_id=1794942183]
+position = Vector2(0, 43)
 scale = Vector2(0.6318681, 0.6318682)
 texture = ExtResource("1_sif53")
 region_enabled = true
 region_rect = Rect2(1100.7263, 0.4184246, 91.444824, 204.33954)
+
+[node name="SpawnPoint" type="Marker2D" parent="." unique_id=681156579]
+position = Vector2(0, -1)

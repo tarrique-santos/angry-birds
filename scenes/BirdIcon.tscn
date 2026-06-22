@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cfvm2v3jn6ipi"]
+
+[ext_resource type="Script" uid="uid://dq4l1dgib0p3g" path="res://scripts/birdIcon.gd" id="1_nhhb8"]
+
+[node name="BirdIcon" type="HBoxContainer" unique_id=1567183113]
+anchors_preset = -1
+anchor_left = 0.019
+anchor_top = 0.36100003
+anchor_right = 0.019
+anchor_bottom = 0.36100003
+offset_left = -8.240002
+offset_top = -16.920013
+offset_right = 4.7599983
+offset_bottom = 6.0799866
+script = ExtResource("1_nhhb8")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=528717190]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+size_flags_vertical = 8
+expand_mode = 1
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="." unique_id=1577217242]
+layout_mode = 2

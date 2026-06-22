@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cy8wvuu8uayfm"]
+
+[ext_resource type="Script" uid="uid://hq0bowqwy0ba" path="res://scripts/scorePopUp.gd" id="1_2fqqn"]
+
+[node name="ScorePopUp" type="Node2D" unique_id=297835480]
+script = ExtResource("1_2fqqn")
+
+[node name="Label" type="Label" parent="." unique_id=1163403758]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_constants/outline_size = 5
+text = "Score:"

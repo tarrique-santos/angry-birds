@@ -13,7 +13,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("3_mvvxh")
 }],
-"loop": true,
+"loop": 1,
 "name": &"fly",
 "speed": 3.0
 }]
@@ -22,6 +22,9 @@ animations = [{
 radius = 17.0
 
 [node name="Red" type="RigidBody2D" unique_id=325114570]
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 3
 script = ExtResource("1_ug0p4")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1800628880]

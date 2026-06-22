@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dc507r1ro2ak0"]
+
+[ext_resource type="Script" uid="uid://bo83fmkrdo1fs" path="res://scripts/PhysicsBlock.gd" id="1_qq8fp"]
+[ext_resource type="Texture2D" uid="uid://b377bfolds24b" path="res://assets/others/INGAME_BLOCKS_2.png" id="1_uw31y"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_qq8fp"]
+friction = 0.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6wqjy"]
+size = Vector2(82, 41)
+
+[node name="BlocoMadeira" type="RigidBody2D" unique_id=1819567749]
+physics_material_override = SubResource("PhysicsMaterial_qq8fp")
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_qq8fp")
+
+[node name="bloco" type="Sprite2D" parent="." unique_id=2014323633]
+texture = ExtResource("1_uw31y")
+region_enabled = true
+region_rect = Rect2(833.9141, 287.87064, 83.45447, 41.547363)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=313625016]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_6wqjy")

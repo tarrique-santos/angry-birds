@@ -12,7 +12,11 @@ config_version=5
 
 config/name="Angry-birds"
 run/main_scene="uid://4cry5er78nsb"
-config/features=PackedStringArray("4.6", "Forward Plus")
+config/features=PackedStringArray("4.7", "Forward Plus")
+
+[autoload]
+
+ScoreManager="*uid://dp0ril8k3soel"
 
 [display]
 
