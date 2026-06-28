@@ -1,39 +1,50 @@
 extends RigidBody2D
 
-# Quantos pontos de impacto o bloco aguenta antes de quebrar
-@export var vida: float = 50.0
+@export var vida := 40.0
+@export var impacto_minimo := 25.0
+@export var pontos_ao_morrer := 25 # Madeira geralmente dá menos pontos que o porco
 
-# Limiar de força: impactos abaixo disso são ignorados (evita que o bloco quebre sozinho ao brotar na fase)
-@export var impacto_minimo: float = 15.0
+# 1. CARREGA O SOM: Mude o caminho abaixo para a sua pasta de áudio real
+var som_quebra_madeira = preload("res://sounds/madeiraQuebrando.mp3") 
 
 func _ready():
-	# Conecta o sinal nativo de colisão do Godot à nossa função
+	# Garanta que o Contact Monitor está ativo no Inspector deste bloco!
 	body_entered.connect(_on_body_entered)
 
-func _on_body_entered(body: Node):
-	# Calculamos a força do impacto baseada na velocidade linear do bloco e do que bateu nele
+func _on_body_entered(body):
 	var velocidade_relativa = linear_velocity.length()
-	
+
 	if body is RigidBody2D:
 		velocidade_relativa += body.linear_velocity.length()
-		
-	# Se o impacto for forte o suficiente, causa dano ao bloco
+
+	# Se a pancada foi forte o suficiente, dá dano na madeira
 	if velocidade_relativa > impacto_minimo:
 		receber_dano(velocidade_relativa)
 
-func receber_dano(quantidade: float):
-	vida -= quantidade # <-- Corrigido aqui de "quantity" para "quantidade"
-	print("Bloco sofreu impacto! Vida restante: ", vida)
-	
-	# Aqui você pode mudar o frame do Sprite para mostrar a madeira rachada!
+func receber_dano(dano):
+	vida -= dano
 	
 	if vida <= 0:
 		destruir_bloco()
-		
+
 func destruir_bloco():
+	print("MADEIRA QUEBROU")
 
-	print("Bloco destruído!")
+	# 2. CRIA O ÁUDIO FANTASMA: Roda em tempo de execução
+	var audio_player = AudioStreamPlayer.new()
+	audio_player.stream = som_quebra_madeira
+	audio_player.volume_db = -8.0 # Um pouco mais baixo que o porco para equilibrar o som do jogo
+	
+	# 3. ADICIONA NA CENA: Coloca na raiz para não sumir com o queue_free do bloco
+	get_tree().current_scene.add_child(audio_player)
+	
+	# 4. TOCA E AGENDA A AUTO-DESTRUIÇÃO DO SOM
+	audio_player.play()
+	audio_player.finished.connect(audio_player.queue_free)
 
-	ScoreManager.add_score(500, global_position)
+	# 5. ATUALIZA O SCORE MANAGER: Dá pontos por destruir o cenário
+	if ScoreManager.has_method("add_score"):
+		ScoreManager.add_score(pontos_ao_morrer, global_position)
 
+	# Some com o bloco de madeira do jogo
 	queue_free()

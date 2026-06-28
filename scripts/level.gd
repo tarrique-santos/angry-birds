@@ -50,14 +50,37 @@ func spawn_next_bird():
 
 func _on_bird_dispatched():
 	var old_bird = current_bird
+	
+	# Espera os 4 segundos normais de tempo de vida do pássaro
 	await get_tree().create_timer(4.0).timeout
 	
 	if is_instance_valid(old_bird):
-		old_bird.queue_free()
+		# 1. TRAVA DA FÍSICA: Congela o pássaro para ele não ficar rolando ou 
+		# empurrando objetos enquanto faz a animação de sumir
+		old_bird.freeze = true
 		
+		# 2. CRIA O TWEEN DE TRANSIÇÃO
+		var tween = create_tween()
+		
+		# Dizemos para o Tween rodar as duas animações abaixo AO MESMO TEMPO
+		tween.set_parallel(true)
+		
+		# Animação A: Faz o pássaro ficar totalmente transparente em 0.4 segundos
+		tween.tween_property(old_bird, "modulate:a", 0.0, 0.4)
+		
+		# Animação B: Faz o pássaro encolher até sumir (escala vira 0) com um efeito suave
+		tween.tween_property(old_bird, "scale", Vector2.ZERO, 0.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		
+		# 3. ESPERA A TRANSIÇÃO ACABAR
+		await tween.finished
+		
+		# 4. DELETA DE VEZ: Só tira da memória depois que o visual sumiu
+		if is_instance_valid(old_bird):
+			old_bird.queue_free()
+		
+	# Spawna o próximo pássaro no estilingue
 	spawn_next_bird()
-
-# 🛠️ FUNÇÃO QUE DESENHA A GUI DINAMICAMENTE
+	
 func update_birds_gui():
 	# 1. Limpa os ícones antigos para não duplicar
 	for child in bird_list.get_children():

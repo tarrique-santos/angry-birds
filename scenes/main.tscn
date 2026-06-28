@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://bncaccf73rnso" path="res://scenes/objects/madeiro.tscn" id="8_tipki"]
 [ext_resource type="PackedScene" uid="uid://bppptfwav6bmb" path="res://scenes/Pig.tscn" id="9_85g3d"]
 [ext_resource type="PackedScene" uid="uid://cy8wvuu8uayfm" path="res://scenes/ScorePopUp.tscn" id="10_choun"]
+[ext_resource type="AudioStream" uid="uid://cno36f7se341u" path="res://sounds/soundTrack.mp3" id="11_ya4ey"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0wfyh"]
 size = Vector2(340, 194)
@@ -22,9 +23,10 @@ default_bird_texture = ExtResource("3_tefeu")
 
 [node name="sky" type="Parallax2D" parent="." unique_id=1147405153]
 scroll_scale = Vector2(0.6, 0.6)
-scroll_offset = Vector2(17, 24)
+scroll_offset = Vector2(-463, 24)
 repeat_size = Vector2(772, 0)
 repeat_times = 9
+ignore_camera_scroll = true
 
 [node name="IngameSkies1" type="Sprite2D" parent="sky" unique_id=2117705818]
 position = Vector2(2452, 238.99998)
@@ -32,6 +34,20 @@ scale = Vector2(1.6269348, 1.6269349)
 texture = ExtResource("2_jyhfs")
 region_enabled = true
 region_rect = Rect2(0.1818695, -1.3636284, 487.6524, 323.26703)
+
+[node name="ColorRect" type="ColorRect" parent="sky" unique_id=1521986786]
+modulate = Color(0.57254905, 0.8, 0.87058824, 1)
+offset_left = 463.0
+offset_top = -460.0
+offset_right = 1235.0
+offset_bottom = -24.0
+
+[node name="ColorRect2" type="ColorRect" parent="sky" unique_id=1812009915]
+modulate = Color(0.039215688, 0.078431375, 0.22352941, 1)
+offset_left = 463.0
+offset_top = 696.0
+offset_right = 1236.0
+offset_bottom = 950.0
 
 [node name="Sling" parent="." unique_id=721404979 instance=ExtResource("4_jyhfs")]
 position = Vector2(217, 418)
@@ -139,13 +155,13 @@ position = Vector2(-572, 131)
 constant_linear_velocity = Vector2(5, 5)
 
 [node name="IngameGrounds1" type="Sprite2D" parent="StaticBody2D6" unique_id=472690971]
-position = Vector2(62, 492)
+position = Vector2(63, 492)
 texture = ExtResource("1_o5qli")
 region_enabled = true
 region_rect = Rect2(357.00095, 307.73538, 340.26486, 194.52179)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D6" unique_id=28681391]
-position = Vector2(62, 493)
+position = Vector2(63, 493)
 shape = SubResource("RectangleShape2D_0wfyh")
 
 [node name="StaticBody2D6" type="StaticBody2D" parent="StaticBody2D6" unique_id=334173479]
@@ -209,18 +225,18 @@ position = Vector2(678, 1)
 constant_linear_velocity = Vector2(5, 5)
 
 [node name="IngameGrounds1" type="Sprite2D" parent="StaticBody2D7/StaticBody2D" unique_id=388285285]
-position = Vector2(62, 492)
+position = Vector2(63, 492)
 texture = ExtResource("1_o5qli")
 region_enabled = true
 region_rect = Rect2(357.00095, 307.73538, 340.26486, 194.52179)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D7/StaticBody2D" unique_id=576459903]
-position = Vector2(62, 493)
+position = Vector2(63, 493)
 shape = SubResource("RectangleShape2D_0wfyh")
 
-[node name="bird_icons" type="CanvasLayer" parent="." unique_id=203302705]
+[node name="Gui" type="CanvasLayer" parent="." unique_id=203302705]
 
-[node name="MarginContainer" type="MarginContainer" parent="bird_icons" unique_id=463048805]
+[node name="MarginContainer" type="MarginContainer" parent="Gui" unique_id=463048805]
 custom_minimum_size = Vector2(10, 10)
 anchors_preset = -1
 anchor_top = 0.863
@@ -231,41 +247,51 @@ offset_top = 17.640015
 offset_right = -36.36001
 offset_bottom = -31.640015
 
-[node name="BirdList" type="HBoxContainer" parent="bird_icons/MarginContainer" unique_id=1404692162]
+[node name="BirdList" type="HBoxContainer" parent="Gui/MarginContainer" unique_id=1404692162]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(10, 10)
 layout_mode = 2
 
+[node name="ScorePopUp" parent="Gui" unique_id=297835480 instance=ExtResource("10_choun")]
+position = Vector2(1158, 19)
+
 [node name="BlocoMadeira" parent="." unique_id=1819567749 instance=ExtResource("7_o6xl0")]
-position = Vector2(888, 486)
+position = Vector2(810, 486)
 rotation = 1.5707964
 
 [node name="BlocoMadeira3" parent="." unique_id=1054282463 instance=ExtResource("7_o6xl0")]
-position = Vector2(1132.9999, 484.99997)
+position = Vector2(1125, 484.99997)
 rotation = -4.7177
 
 [node name="BlocoMadeira2" parent="." unique_id=903040227 instance=ExtResource("7_o6xl0")]
-position = Vector2(1024, 486)
+position = Vector2(960, 486)
 rotation = 1.5707964
 
 [node name="Madeiro2" parent="." unique_id=1441500690 instance=ExtResource("8_tipki")]
-position = Vector2(1202, 434.99997)
+position = Vector2(1208, 434.99997)
 
 [node name="Madeiro" parent="." unique_id=954411829 instance=ExtResource("8_tipki")]
-position = Vector2(956, 435)
+position = Vector2(875, 435)
 
 [node name="BlocoMadeira4" parent="." unique_id=1235028137 instance=ExtResource("7_o6xl0")]
-position = Vector2(1269, 484.99997)
+position = Vector2(1271, 484.99994)
 rotation = 1.570531
 scale = Vector2(0.99999994, 0.99999994)
 
 [node name="Pig2" parent="." unique_id=1173300570 instance=ExtResource("9_85g3d")]
 position = Vector2(1208, 401)
 
-[node name="Pig" parent="." unique_id=284155783 instance=ExtResource("9_85g3d")]
-position = Vector2(954, 402)
+[node name="Madeiro3" parent="." unique_id=1280181282 instance=ExtResource("8_tipki")]
+position = Vector2(1041, 435)
 
-[node name="ScorePopUp" parent="." unique_id=297835480 instance=ExtResource("10_choun")]
-position = Vector2(1122, 21)
+[node name="Pig3" parent="." unique_id=960829779 instance=ExtResource("9_85g3d")]
+position = Vector2(1050, 402)
+
+[node name="Pig" parent="." unique_id=284155783 instance=ExtResource("9_85g3d")]
+position = Vector2(874, 402)
+
+[node name="soundTrack" type="AudioStreamPlayer2D" parent="." unique_id=703096275]
+stream = ExtResource("11_ya4ey")
+autoplay = true
 
 [connection signal="body_entered" from="Pig" to="." method="_on_body_entered"]
