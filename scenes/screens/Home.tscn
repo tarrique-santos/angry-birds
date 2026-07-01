@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://dhvwn4agaa2yx"]
+
+[ext_resource type="Texture2D" uid="uid://cqj60w6yah1yq" path="res://assets/bg/home.png" id="1_1747l"]
+[ext_resource type="Script" uid="uid://bgubmva7pcnim" path="res://scripts/home.gd" id="1_lx6i6"]
+[ext_resource type="Theme" uid="uid://8w4m7kgvah3t" path="res://assets/themes/theme.tres" id="2_lx6i6"]
+
+[node name="Home" type="Control" unique_id=103453779]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_lx6i6")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=56133023]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+
+[node name="Home" type="Sprite2D" parent="." unique_id=1938641653]
+position = Vector2(640, 447)
+scale = Vector2(1.0921502, 0.99776787)
+texture = ExtResource("1_1747l")
+
+[node name="Container" type="Container" parent="." unique_id=1363178149]
+layout_mode = 0
+offset_left = 892.0
+offset_top = 161.0
+offset_right = 1238.0
+offset_bottom = 708.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Container" unique_id=1595344465]
+layout_mode = 2
+
+[node name="jogar" type="Button" parent="Container/VBoxContainer" unique_id=1349419319]
+custom_minimum_size = Vector2(200, 70)
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("2_lx6i6")
+text = "Jogar"
+
+[node name="sair" type="Button" parent="Container/VBoxContainer" unique_id=748615012]
+custom_minimum_size = Vector2(200, 70)
+layout_mode = 2
+theme = ExtResource("2_lx6i6")
+text = "Sair"
+
+[node name="Label" type="Label" parent="." unique_id=2054035874]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 676.0
+offset_right = 531.0
+offset_bottom = 712.0
+theme_override_font_sizes/font_size = 26
+text = "Developed by: Victória, Tarrique e Ataliba"

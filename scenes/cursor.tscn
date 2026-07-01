@@ -1,3 +1,45 @@
 [gd_scene format=3 uid="uid://chnanyyopd4tn"]
 
-[node name="Cursor" type="Node2D" unique_id=1026154021]
+[ext_resource type="Texture2D" uid="uid://vhxfnnk2xdy6" path="res://assets/others/CURSORS_SHEET_1.png" id="1_1eco6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s0nli"]
+atlas = ExtResource("1_1eco6")
+region = Rect2(0, 0, 41, 55)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ndevg"]
+atlas = ExtResource("1_1eco6")
+region = Rect2(41, 0, 41, 55)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n5qf0"]
+atlas = ExtResource("1_1eco6")
+region = Rect2(87, 0, 38, 55)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pey64"]
+atlas = ExtResource("1_1eco6")
+region = Rect2(125, 0, 38, 55)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s0nli")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ndevg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n5qf0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pey64")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Cursor" type="AnimatedSprite2D" unique_id=1603190607]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+frame = 3
+frame_progress = 1.0

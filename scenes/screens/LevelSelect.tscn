@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://bn5f5aq6tgx8w"]
+
+[ext_resource type="Texture2D" uid="uid://ck4ixumxiyg82" path="res://assets/bg/fundo.png" id="1_gxn7m"]
+[ext_resource type="Script" uid="uid://cqmu2b3lgqdkl" path="res://scripts/levelButtom.gd" id="2_i8u3a"]
+[ext_resource type="Theme" uid="uid://8w4m7kgvah3t" path="res://assets/themes/theme.tres" id="3_f3ksq"]
+
+[node name="LevelSelect" type="Control" unique_id=1274353900]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="TextureRect" parent="." unique_id=1085496324]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -640.0
+offset_top = -360.0
+offset_right = 640.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_gxn7m")
+expand_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="Label" type="Label" parent="ColorRect" unique_id=582442883]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -171.5
+offset_top = 70.0
+offset_right = 171.5
+offset_bottom = 120.0
+grow_horizontal = 2
+scale = Vector2(1, 0.99298656)
+theme_override_font_sizes/font_size = 36
+text = "Selecione uma fase:"
+
+[node name="Container" type="GridContainer" parent="ColorRect" unique_id=1896257561]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -119.0
+offset_top = -141.0
+offset_right = 119.0
+offset_bottom = 141.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_i8u3a")
+
+[node name="Button" type="Button" parent="." unique_id=313039900]
+layout_mode = 0
+offset_left = -619.0
+offset_top = -343.0
+offset_right = -453.1
+offset_bottom = -264.0
+theme = ExtResource("3_f3ksq")
+text = "Voltar"
+
+[connection signal="pressed" from="Button" to="ColorRect/Container" method="_on_button_pressed"]

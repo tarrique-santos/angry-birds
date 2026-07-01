@@ -53,6 +53,7 @@ radius = 20.0
 height = 40.0
 
 [node name="Pig" type="RigidBody2D" unique_id=1173300570]
+texture_filter = 1
 physics_material_override = SubResource("PhysicsMaterial_choun")
 contact_monitor = true
 max_contacts_reported = 1

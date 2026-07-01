@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bo83fmkrdo1fs" path="res://scripts/PhysicsBlock.gd" id="1_2t0ja"]
 [ext_resource type="Texture2D" uid="uid://b377bfolds24b" path="res://assets/others/INGAME_BLOCKS_2.png" id="2_pradj"]
+[ext_resource type="PackedScene" uid="uid://mlj0f24kknb4" path="res://scenes/objects/estilhas_madeira.tscn" id="3_pradj"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_2t0ja"]
 friction = 0.0
@@ -11,6 +12,9 @@ size = Vector2(167, 20)
 
 [node name="Madeiro" type="RigidBody2D" unique_id=1441500690]
 physics_material_override = SubResource("PhysicsMaterial_2t0ja")
+sleeping = true
+contact_monitor = true
+max_contacts_reported = 2
 script = ExtResource("1_2t0ja")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=492578244]
@@ -21,3 +25,5 @@ region_rect = Rect2(908.8933, 546.74164, 167.23303, 20.371826)
 [node name="collision" type="CollisionShape2D" parent="." unique_id=1197093920]
 position = Vector2(0.5, 0)
 shape = SubResource("RectangleShape2D_33brp")
+
+[node name="EstilhasMandeira" parent="." unique_id=719308795 instance=ExtResource("3_pradj")]

@@ -1,10 +1,4 @@
-extends Bird
+extends Bird  # 👈 MUDOU AQUI! Agora ele herda tudo do Bird (inclusive o sling_position)
+class_name Red
 
-func use_ability():
-
-	if ability_used:
-		return
-
-	ability_used = true
-
-	# Red não possui habilidade especial
+# O restante do código do seu passarinho Red entra aqui para baixo...

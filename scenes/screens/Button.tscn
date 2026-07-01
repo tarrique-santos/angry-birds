@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://b6ap8w12jfg57"]
+
+[ext_resource type="Theme" uid="uid://8w4m7kgvah3t" path="res://assets/themes/theme.tres" id="1_v75iu"]
+
+[node name="Button" type="Button" unique_id=1708218059]
+texture_filter = 1
+custom_minimum_size = Vector2(45, 0)
+offset_left = -28.0
+offset_top = -8.0
+offset_right = 29.0
+offset_bottom = 11.0
+size_flags_horizontal = 4
+theme = ExtResource("1_v75iu")
+theme_override_font_sizes/font_size = 36

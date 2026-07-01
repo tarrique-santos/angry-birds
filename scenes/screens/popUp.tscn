@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://bhc7xqhom4cnq"]
+
+[ext_resource type="Script" uid="uid://8jpy58cfg6vs" path="res://scripts/popUp.gd" id="1_8rilp"]
+[ext_resource type="Theme" uid="uid://8w4m7kgvah3t" path="res://assets/themes/theme.tres" id="2_sxr4k"]
+
+[node name="PopUp" type="CanvasLayer" unique_id=601560005]
+
+[node name="Control" type="Control" parent="." unique_id=834921556]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+offset_transform_visual_only = false
+
+[node name="Panel" type="Panel" parent="Control" unique_id=565358759]
+layout_mode = 0
+offset_left = 295.0
+offset_top = 156.0
+offset_right = 999.0
+offset_bottom = 469.0
+script = ExtResource("1_8rilp")
+
+[node name="Status" type="Label" parent="Control/Panel" unique_id=345082936]
+layout_mode = 0
+offset_left = 323.0
+offset_top = 27.0
+offset_right = 363.0
+offset_bottom = 50.0
+
+[node name="restart" type="Button" parent="Control/Panel" unique_id=568267866]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 126.00003
+offset_top = 144.00002
+offset_right = 316.69614
+offset_bottom = 224.12444
+rotation = 0.001804436
+theme = ExtResource("2_sxr4k")
+text = "restart"
+
+[node name="voltar" type="Button" parent="Control/Panel" unique_id=628164533]
+layout_mode = 0
+offset_left = 376.00003
+offset_top = 144.00002
+offset_right = 566.69617
+offset_bottom = 224.12444
+rotation = 0.001804436
+theme = ExtResource("2_sxr4k")
+text = "voltar"
+
+[node name="record" type="Label" parent="Control/Panel" unique_id=1028367094]
+layout_mode = 0
+offset_left = -295.0
+offset_top = -156.0
+offset_right = -255.0
+offset_bottom = -133.0
+
+[node name="score" type="Label" parent="Control/Panel" unique_id=576004622]
+layout_mode = 0
+offset_left = 133.0
+offset_top = 66.0
+offset_right = 181.0
+offset_bottom = 89.0
+text = "Score:"
+
+[connection signal="pressed" from="Control/Panel/voltar" to="Control/Panel" method="_on_voltar_pressed"]

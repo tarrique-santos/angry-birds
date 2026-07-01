@@ -1,5 +1,27 @@
 [gd_resource type="Theme" format=3 uid="uid://8w4m7kgvah3t"]
 
+[ext_resource type="Texture2D" uid="uid://dxjvhyp224oiq" path="res://assets/buttonsTexture/B Buttons Big2.png" id="1_pdjgs"]
+[ext_resource type="Texture2D" uid="uid://3nbi2hsrmov2" path="res://assets/buttonsTexture/B Buttons Big1.png" id="2_hooha"]
+[ext_resource type="Texture2D" uid="uid://4kjxbdgd2w5o" path="res://assets/buttonsTexture/B Buttons Big3.png" id="3_ji1hq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_g4v7s"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_w1xho"]
+texture = ExtResource("1_pdjgs")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fq388"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_57qmd"]
+texture = ExtResource("2_hooha")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d0u6y"]
+texture = ExtResource("3_ji1hq")
+
 [resource]
 default_font_size = 36
 Button/font_sizes/font_size = 36
+Button/styles/disabled = SubResource("StyleBoxEmpty_g4v7s")
+Button/styles/hover = SubResource("StyleBoxTexture_w1xho")
+Button/styles/hover_pressed = SubResource("StyleBoxEmpty_fq388")
+Button/styles/normal = SubResource("StyleBoxTexture_57qmd")
+Button/styles/pressed = SubResource("StyleBoxTexture_d0u6y")

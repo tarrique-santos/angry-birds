@@ -1,11 +1,11 @@
-class_name Bird
-extends RigidBody2D
+extends RigidBody2D  # 👈 Invertido: extends SEMPRE na linha 1
+class_name Bird      # 👈 class_name SEMPRE na linha 2
 
 signal bird_dragged(current_global_pos: Vector2)
 signal bird_launched
 
 @export var max_drag_distance: float = 120.0
-@export var launch_force: float = 8.0
+@export var launch_force: float = 10.0
 @export var damage: float = 100.0
 
 # 1. ARQUIVOS DE ÁUDIO: Altere os caminhos abaixo para as suas pastas reais
@@ -14,8 +14,8 @@ var som_estilingue_arquivo = preload("res://sounds/estilingue.mp3")
 
 # Variável para podermos controlar o áudio do estilingue (dar play e stop)
 var estilingue_player: AudioStreamPlayer = null
+var sling_position: Vector2 = Vector2.ZERO
 
-var sling_position: Vector2
 var is_dragging := false
 var has_been_launched := false
 var ability_used := false
@@ -95,7 +95,8 @@ func use_ability():
 	pass
 
 func _on_body_entered(body):
-	if body is Pig:
+	# 🎯 SOLUÇÃO BLINDADA: Checa pelo grupo "porcos" e se ele tem a função de tomar dano
+	if body.is_in_group("porcos") and body.has_method("receber_dano"):
 		var impact_damage = 1000
 		print("Atingiu um porco!")
 		body.receber_dano(impact_damage)
